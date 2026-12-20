@@ -25,7 +25,13 @@ The app schema uses owner IDs on user data and owner-scoped composite foreign ke
 
 ## Authentication and email
 
-Better Auth is mounted at `/api/auth/*` with email/password enabled. No account pages, email delivery provider, verification workflow, or password-reset delivery have been added. Configure a real email provider and verification/reset callbacks before inviting users or deploying public signup.
+Better Auth is mounted at `/api/auth/*` with email/password enabled. `/sign-up` and `/login` use Better Auth's browser client; `/dashboard`, `/opportunities`, `/applications`, and `/resumes` require a server-verified session. Server actions independently authenticate and derive each record owner from that session.
+
+Email delivery, email verification, and password-reset delivery are not configured. Add an email provider and verification/reset callbacks before treating public signup as production-ready.
+
+## Workspace data
+
+Opportunities and application status changes are stored per user. Resume records are owner-filtered, but file upload/download is unavailable until private object storage is configured. The dashboard only shows counts from the signed-in user's database records. It does not show generated job-match results.
 
 ## AI provider
 

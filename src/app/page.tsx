@@ -1,50 +1,34 @@
-const workflow = [
+import Link from "next/link";
+
+const focusAreas = [
   {
     number: "01",
-    title: "Understand the role",
+    title: "Keep roles in view",
     description:
-      "Turn a long job description into the requirements that matter and the signals behind them.",
+      "Save the details that matter and keep opportunities together in one calm workspace.",
+    icon: "◈",
   },
   {
     number: "02",
-    title: "Connect your experience",
+    title: "Track the work",
     description:
-      "See where your resume supports a requirement, where it partly does, and where it is quiet.",
+      "Move from a saved role to an application and keep its progress easy to find.",
+    icon: "▤",
   },
   {
     number: "03",
-    title: "Choose your next step",
+    title: "Bring your story forward",
     description:
-      "Get focused ideas for strengthening an application, backed by evidence you can review.",
-  },
-];
-
-const principles = [
-  {
-    title: "Evidence over guesswork",
-    description:
-      "Recommendations should point back to your experience and the role, not hide behind a mystery score.",
-    mark: "↗",
-  },
-  {
-    title: "You stay in control",
-    description:
-      "Your career materials are yours. Keep, change, or ignore any suggestion before it becomes yours.",
-    mark: "◎",
-  },
-  {
-    title: "Privacy by design",
-    description:
-      "Private documents and careful data handling belong in the foundation from the start.",
-    mark: "⌑",
+      "Keep your career materials close to the roles you are considering.",
+    icon: "▧",
   },
 ];
 
 export default function Home() {
   return (
-    <main>
-      <header className="site-header">
-        <a aria-label="ApplyX AI home" className="brand" href="#top">
+    <main className="marketing-shell" id="top">
+      <header className="marketing-header">
+        <Link aria-label="ApplyX AI home" className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">
             <i />
             <i />
@@ -53,120 +37,138 @@ export default function Home() {
           <span className="brand-word">
             applyx<span>ai</span>
           </span>
-        </a>
+        </Link>
         <nav aria-label="Main navigation" className="main-nav">
-          <a href="#workflow">How it works</a>
-          <a href="#principles">Our principles</a>
-          <a href="#privacy">Privacy</a>
+          <Link href="#workspace">The workspace</Link>
+          <Link href="#principles">Our approach</Link>
         </nav>
-        <a className="header-note" href="#workflow">
-          A more thoughtful way forward <span>↗</span>
-        </a>
+        <div className="marketing-actions">
+          <Link className="header-login" href="/login">
+            Sign in
+          </Link>
+          <Link className="button button-primary button-header" href="/sign-up">
+            Get started <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </header>
 
-      <section aria-labelledby="hero-title" className="hero" id="top">
+      <section aria-labelledby="hero-title" className="marketing-hero">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span /> Your career, with more clarity
+            <span /> A more considered career workspace
           </p>
           <h1 id="hero-title">
-            Make your next career move <em>with evidence.</em>
+            Make your next move with <span>more clarity.</span>
           </h1>
           <p className="hero-description">
-            Job descriptions can be hard to read and applications can be hard to
-            shape. ApplyX AI is being built to connect the role, your
-            experience, and a clearer next step.
+            Keep the roles you care about, your application progress, and your
+            career materials in one private place.
           </p>
           <div className="hero-links">
-            <a className="button button-dark" href="#workflow">
-              See how it works <span>↗</span>
-            </a>
-            <a className="text-link" href="#principles">
-              What we believe <span>→</span>
-            </a>
+            <Link className="button button-primary" href="/sign-up">
+              Create your workspace <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="text-link" href="#workspace">
+              Explore the workspace <span aria-hidden="true">↓</span>
+            </Link>
           </div>
-          <div className="hero-footnote">
-            <span /> Built to support your judgment, not replace it.
+          <div className="hero-assurance">
+            <span className="assurance-mark">✳</span>
+            <span>Built to support your judgment, not replace it.</span>
           </div>
         </div>
 
         <div
-          aria-label="Illustration of an evidence-led job analysis"
+          aria-label="Illustration of a career workspace"
           className="hero-art"
           role="img"
         >
-          <div className="art-orbit art-orbit-one" />
-          <div className="art-orbit art-orbit-two" />
-          <div className="art-label">A clearer view of the role</div>
-          <div className="analysis-card">
-            <div className="analysis-card-top">
-              <span>THE OPPORTUNITY</span>
-              <span>•••</span>
-            </div>
-            <div className="role-line role-line-wide" />
-            <div className="role-line role-line-short" />
-            <div className="role-divider" />
-            <div className="evidence-row">
-              <span className="evidence-icon evidence-green">✓</span>
-              <span className="evidence-copy">
-                <b>Experience to highlight</b>
-                <i />
+          <div aria-hidden="true" className="hero-art-grid" />
+          <div
+            aria-hidden="true"
+            className="hero-art-orbit hero-art-orbit-one"
+          />
+          <div
+            aria-hidden="true"
+            className="hero-art-orbit hero-art-orbit-two"
+          />
+          <div className="visual-card visual-card-back">
+            <span className="visual-card-label">YOUR EXPERIENCE</span>
+            <span className="visual-line visual-line-long" />
+            <span className="visual-line visual-line-medium" />
+            <span className="visual-line visual-line-short" />
+          </div>
+          <div className="visual-card visual-card-front">
+            <div className="visual-card-heading">
+              <span className="visual-card-label">A ROLE, IN CONTEXT</span>
+              <span aria-hidden="true" className="visual-card-menu">
+                •••
               </span>
-              <span className="evidence-tag">evidence</span>
             </div>
-            <div className="evidence-row">
-              <span className="evidence-icon evidence-amber">↗</span>
-              <span className="evidence-copy">
-                <b>A gap to consider</b>
-                <i />
-              </span>
-              <span className="evidence-tag evidence-muted">review</span>
+            <div className="visual-role-title">Product designer</div>
+            <div className="visual-role-meta">Opportunity workspace</div>
+            <div className="visual-rule" />
+            <div className="visual-signal-row">
+              <span className="signal-dot signal-violet" />
+              <span>Role requirements</span>
+              <span className="signal-trail" />
             </div>
-            <div className="evidence-row evidence-row-last">
-              <span className="evidence-icon evidence-blue">✳</span>
-              <span className="evidence-copy">
-                <b>Your next step</b>
-                <i />
-              </span>
-              <span className="evidence-tag">yours</span>
+            <div className="visual-signal-row">
+              <span className="signal-dot signal-blue" />
+              <span>Your experience</span>
+              <span className="signal-trail signal-trail-short" />
+            </div>
+            <div className="visual-signal-row">
+              <span className="signal-dot signal-mint" />
+              <span>Next step</span>
+              <span className="signal-trail signal-trail-tiny" />
+            </div>
+            <div className="visual-card-footer">
+              <span>Keep the context close</span>
+              <span aria-hidden="true">↗</span>
             </div>
           </div>
-          <div className="art-note">
-            <b>✳</b>
+          <div className="visual-note">
+            <span aria-hidden="true">✳</span>
             <span>
-              <strong>Grounded in your experience.</strong>
+              <strong>Your story, in focus.</strong>
               <br />
-              Made for your decision.
+              Your decision, always.
             </span>
           </div>
-          <div aria-hidden="true" className="art-stamp">
-            <span>YOUR</span>
-            <b>NEXT</b>
-            <span>MOVE</span>
-            <i>↗</i>
-          </div>
+          <span aria-hidden="true" className="visual-star visual-star-one">
+            ✦
+          </span>
+          <span aria-hidden="true" className="visual-star visual-star-two">
+            ✧
+          </span>
         </div>
       </section>
 
       <section
-        aria-labelledby="workflow-title"
-        className="workflow-section"
-        id="workflow"
+        aria-labelledby="workspace-title"
+        className="workspace-section"
+        id="workspace"
       >
         <div className="section-heading">
-          <p className="eyebrow eyebrow-muted">A clearer process</p>
-          <h2 id="workflow-title">From role to next step.</h2>
+          <p className="eyebrow eyebrow-muted">
+            One place for the moving parts
+          </p>
+          <h2 id="workspace-title">Keep the whole journey in view.</h2>
           <p>
-            Less guesswork in the middle. More confidence in what you do next.
+            From the roles on your list to the applications you are moving
+            forward.
           </p>
         </div>
-        <div className="workflow-grid">
-          {workflow.map((item) => (
-            <article className="workflow-card" key={item.number}>
-              <span className="step-number">{item.number}</span>
-              <span aria-hidden="true" className="step-arrow">
-                ↗
-              </span>
+        <div className="focus-grid">
+          {focusAreas.map((item) => (
+            <article className="focus-card" key={item.number}>
+              <div className="focus-card-top">
+                <span className="focus-icon" aria-hidden="true">
+                  {item.icon}
+                </span>
+                <span className="focus-number">{item.number}</span>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </article>
@@ -179,62 +181,69 @@ export default function Home() {
         className="principles-section"
         id="principles"
       >
-        <div className="principles-intro">
+        <div className="principles-copy">
           <p className="eyebrow">
-            <span /> The way we work
+            <span /> A more human standard
           </p>
           <h2 id="principles-title">Your story is more than a score.</h2>
           <p>
-            Career decisions deserve context. The useful parts should be clear,
-            grounded, and open to your judgment.
+            Career decisions deserve context. Useful guidance should be clear,
+            grounded in evidence, and open to your judgment.
           </p>
-          <a className="text-link" href="#privacy">
-            See our privacy principles <span>→</span>
-          </a>
+          <Link className="text-link" href="/sign-up">
+            Start with your workspace <span aria-hidden="true">↗</span>
+          </Link>
         </div>
         <div className="principles-list">
-          {principles.map((item) => (
-            <article className="principle" key={item.title}>
-              <span aria-hidden="true" className="principle-mark">
-                {item.mark}
-              </span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          ))}
+          <article className="principle-row">
+            <span aria-hidden="true" className="principle-icon">
+              ↗
+            </span>
+            <div>
+              <h3>Evidence over guesswork</h3>
+              <p>Make the reasons behind a recommendation easy to review.</p>
+            </div>
+          </article>
+          <article className="principle-row">
+            <span aria-hidden="true" className="principle-icon">
+              ◎
+            </span>
+            <div>
+              <h3>You stay in control</h3>
+              <p>
+                Keep, change, or ignore suggestions before they become yours.
+              </p>
+            </div>
+          </article>
+          <article className="principle-row">
+            <span aria-hidden="true" className="principle-icon">
+              ⌑
+            </span>
+            <div>
+              <h3>Privacy by design</h3>
+              <p>
+                Your workspace is scoped to your account and your decisions.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section
-        aria-labelledby="privacy-title"
-        className="privacy-section"
-        id="privacy"
-      >
-        <div aria-hidden="true" className="privacy-symbol">
-          <span />
-          <b>+</b>
+      <section className="closing-band">
+        <div className="closing-mark" aria-hidden="true">
+          ✳
         </div>
         <div>
-          <p className="eyebrow">Private by design</p>
-          <h2 id="privacy-title">Your career information deserves care.</h2>
-          <p>
-            ApplyX AI is being designed around private document storage, limited
-            data access, and clear control over what you choose to keep.
-          </p>
+          <p className="eyebrow">Start with a little more clarity</p>
+          <h2>Make space for the work ahead.</h2>
         </div>
-        <a className="privacy-link" href="#top" aria-label="Back to top">
-          ↑
-        </a>
+        <Link className="button button-light" href="/sign-up">
+          Create an account <span aria-hidden="true">↗</span>
+        </Link>
       </section>
 
       <footer className="site-footer">
-        <a
-          aria-label="ApplyX AI home"
-          className="brand brand-footer"
-          href="#top"
-        >
+        <Link aria-label="ApplyX AI home" className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">
             <i />
             <i />
@@ -243,7 +252,7 @@ export default function Home() {
           <span className="brand-word">
             applyx<span>ai</span>
           </span>
-        </a>
+        </Link>
         <p>Thoughtful tools for the work ahead.</p>
         <span className="footer-note">
           © {new Date().getFullYear()} ApplyX AI

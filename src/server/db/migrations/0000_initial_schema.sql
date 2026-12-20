@@ -123,6 +123,10 @@ CREATE TABLE "user_profiles" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX "applications_id_user_id_unique" ON "applications" USING btree ("id","user_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "job_opportunities_id_user_id_unique" ON "job_opportunities" USING btree ("id","user_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "resume_versions_id_user_id_unique" ON "resume_versions" USING btree ("id","user_id");--> statement-breakpoint
+CREATE UNIQUE INDEX "resumes_id_user_id_unique" ON "resumes" USING btree ("id","user_id");--> statement-breakpoint
 ALTER TABLE "account" ADD CONSTRAINT "account_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "session" ADD CONSTRAINT "session_user_id_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."user"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "ai_runs" ADD CONSTRAINT "ai_runs_owner_application_fk" FOREIGN KEY ("application_id","user_id") REFERENCES "public"."applications"("id","user_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
@@ -138,13 +142,9 @@ CREATE INDEX "session_user_id_idx" ON "session" USING btree ("user_id");--> stat
 CREATE UNIQUE INDEX "user_email_unique" ON "user" USING btree ("email");--> statement-breakpoint
 CREATE UNIQUE INDEX "ai_runs_id_user_id_unique" ON "ai_runs" USING btree ("id","user_id");--> statement-breakpoint
 CREATE INDEX "ai_runs_owner_created_at_idx" ON "ai_runs" USING btree ("user_id","created_at");--> statement-breakpoint
-CREATE UNIQUE INDEX "applications_id_user_id_unique" ON "applications" USING btree ("id","user_id");--> statement-breakpoint
 CREATE INDEX "applications_owner_status_updated_at_idx" ON "applications" USING btree ("user_id","status","updated_at");--> statement-breakpoint
-CREATE UNIQUE INDEX "job_opportunities_id_user_id_unique" ON "job_opportunities" USING btree ("id","user_id");--> statement-breakpoint
 CREATE INDEX "job_opportunities_owner_created_at_idx" ON "job_opportunities" USING btree ("user_id","created_at");--> statement-breakpoint
-CREATE UNIQUE INDEX "resume_versions_id_user_id_unique" ON "resume_versions" USING btree ("id","user_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "resume_versions_storage_key_unique" ON "resume_versions" USING btree ("storage_key");--> statement-breakpoint
 CREATE UNIQUE INDEX "resume_versions_resume_version_unique" ON "resume_versions" USING btree ("resume_id","version_number");--> statement-breakpoint
 CREATE INDEX "resume_versions_owner_created_at_idx" ON "resume_versions" USING btree ("user_id","created_at");--> statement-breakpoint
-CREATE UNIQUE INDEX "resumes_id_user_id_unique" ON "resumes" USING btree ("id","user_id");--> statement-breakpoint
 CREATE INDEX "resumes_owner_created_at_idx" ON "resumes" USING btree ("user_id","created_at");

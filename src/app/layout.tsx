@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ApplyX AI — A clearer next career move",
+  title: "ApplyX AI — Your career workspace",
   description:
-    "Understand job opportunities, connect them to your experience, and choose a clearer next step with ApplyX AI.",
+    "Keep career opportunities, application progress, and career materials together with ApplyX AI.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
