@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3000";
+const baseURL = "http://127.0.0.1:3100";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -20,9 +20,11 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "node node_modules/next/dist/bin/next start --hostname 127.0.0.1",
+    command:
+      "node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100",
     url: baseURL,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    env: { ...process.env, APPLYX_E2E_TESTS: "true" },
     timeout: 120_000,
   },
 });

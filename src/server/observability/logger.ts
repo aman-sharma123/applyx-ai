@@ -2,7 +2,9 @@ export type LogEvent =
   | "request_completed"
   | "authentication_rejected"
   | "database_operation_failed"
-  | "ai_generation_failed";
+  | "ai_generation_failed"
+  | "resume_upload_failed"
+  | "resume_parse_failed";
 
 export type SafeLogContext = {
   requestId?: string;

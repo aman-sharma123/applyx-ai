@@ -26,6 +26,17 @@ export const resumeParseStatus = pgEnum("resume_parse_status", [
   "failed",
 ]);
 
+export const resumeUploadStatus = pgEnum("resume_upload_status", [
+  "pending",
+  "ready",
+  "failed",
+]);
+
+export const resumeProfileRevisionSource = pgEnum(
+  "resume_profile_revision_source",
+  ["parser", "user_edit"],
+);
+
 export const applicationStatus = pgEnum("application_status", [
   "saved",
   "drafting",
@@ -79,7 +90,12 @@ export const resumeVersions = pgTable(
     contentType: varchar("content_type", { length: 128 }).notNull(),
     fileSizeBytes: integer("file_size_bytes").notNull(),
     sha256: varchar("sha256", { length: 64 }).notNull(),
+    uploadStatus: resumeUploadStatus("upload_status")
+      .notNull()
+      .default("ready"),
     parseStatus: resumeParseStatus("parse_status").notNull().default("pending"),
+    parseErrorCode: varchar("parse_error_code", { length: 80 }),
+    extractedText: text("extracted_text"),
     parsedProfile: jsonb("parsed_profile"),
     createdAt: createdAt(),
   },
@@ -101,6 +117,40 @@ export const resumeVersions = pgTable(
     ),
     check("resume_versions_version_positive", sql`${table.versionNumber} > 0`),
     index("resume_versions_owner_created_at_idx").on(
+      table.userId,
+      table.createdAt,
+    ),
+  ],
+);
+
+export const resumeProfileRevisions = pgTable(
+  "resume_profile_revisions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: text("user_id").notNull(),
+    resumeVersionId: uuid("resume_version_id").notNull(),
+    revisionNumber: integer("revision_number").notNull(),
+    schemaVersion: varchar("schema_version", { length: 40 }).notNull(),
+    source: resumeProfileRevisionSource("source").notNull(),
+    profile: jsonb("profile").notNull(),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    uniqueIndex("resume_profile_revisions_version_number_unique").on(
+      table.resumeVersionId,
+      table.revisionNumber,
+    ),
+    foreignKey({
+      name: "resume_profile_revisions_owner_version_fk",
+      columns: [table.resumeVersionId, table.userId],
+      foreignColumns: [resumeVersions.id, resumeVersions.userId],
+    }).onDelete("cascade"),
+    check(
+      "resume_profile_revisions_revision_positive",
+      sql`${table.revisionNumber} > 0`,
+    ),
+    index("resume_profile_revisions_owner_created_at_idx").on(
       table.userId,
       table.createdAt,
     ),
@@ -174,14 +224,19 @@ export const aiRuns = pgTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     userId: text("user_id").notNull(),
-    applicationId: uuid("application_id").notNull(),
+    applicationId: uuid("application_id"),
+    opportunityId: uuid("opportunity_id"),
+    resumeVersionId: uuid("resume_version_id"),
     task: varchar("task", { length: 80 }).notNull(),
     status: aiRunStatus("status").notNull().default("queued"),
     promptVersion: varchar("prompt_version", { length: 80 }).notNull(),
+    failureCode: varchar("failure_code", { length: 80 }),
     provider: varchar("provider", { length: 80 }),
     model: varchar("model", { length: 160 }),
     inputHash: varchar("input_hash", { length: 64 }).notNull(),
     result: jsonb("result"),
+    privacyPolicyVersion: varchar("privacy_policy_version", { length: 80 }),
+    consentedAt: timestamp("consented_at", { withTimezone: true }),
     inputTokens: integer("input_tokens"),
     outputTokens: integer("output_tokens"),
     estimatedCostMicros: integer("estimated_cost_micros"),
@@ -195,7 +250,30 @@ export const aiRuns = pgTable(
       columns: [table.applicationId, table.userId],
       foreignColumns: [applications.id, applications.userId],
     }).onDelete("cascade"),
+    foreignKey({
+      name: "ai_runs_owner_opportunity_fk",
+      columns: [table.opportunityId, table.userId],
+      foreignColumns: [jobOpportunities.id, jobOpportunities.userId],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "ai_runs_owner_resume_version_fk",
+      columns: [table.resumeVersionId, table.userId],
+      foreignColumns: [resumeVersions.id, resumeVersions.userId],
+    }).onDelete("cascade"),
+    check(
+      "ai_runs_target_present",
+      sql`${table.applicationId} IS NOT NULL OR ${table.opportunityId} IS NOT NULL`,
+    ),
+    check(
+      "ai_runs_consent_fields_paired",
+      sql`(${table.privacyPolicyVersion} IS NULL) = (${table.consentedAt} IS NULL)`,
+    ),
     index("ai_runs_owner_created_at_idx").on(table.userId, table.createdAt),
+    index("ai_runs_owner_opportunity_created_at_idx").on(
+      table.userId,
+      table.opportunityId,
+      table.createdAt,
+    ),
     check("ai_runs_input_tokens_nonnegative", sql`${table.inputTokens} >= 0`),
     check("ai_runs_output_tokens_nonnegative", sql`${table.outputTokens} >= 0`),
     check(
